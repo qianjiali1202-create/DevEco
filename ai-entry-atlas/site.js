@@ -13,7 +13,7 @@ const gradientEnd = document.querySelector('#gradient-end');
 const gradientAngle = document.querySelector('#gradient-angle');
 const presetGroup = document.querySelector('#gradient-presets');
 const flowSetting = document.querySelector('#border-flow');
-const breatheSetting = document.querySelector('#logo-breathe');
+const particleSetting = document.querySelector('#logo-particles');
 const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 const navigation = [...document.querySelectorAll('.nav a')];
 const themeChoices = [...document.querySelectorAll('[data-theme-choice]')];
@@ -24,7 +24,14 @@ const gradientPresets = [
   { name: '紫粉', start: '#6544c2', end: '#dc5d91', angle: '130' },
   { name: '蓝绿', start: '#126eae', end: '#35cdaa', angle: '180' }
 ];
-const materialNames = { flat: '平面', enamel: '珐琅', glass: '玻璃', metal: '液态金属' };
+const materialNames = { flat: '原稿质感', flow: '流光', glass: '神经玻璃', metal: '去色液态金属', kinetic: '智粒动态' };
+const materialNotes = {
+  flat: '配色与材质可以独立搭配。',
+  flow: '紫青叠片与柔光流线沿 Logo 内部缓慢移动。',
+  glass: '用冷光边缘、半透明层次与曲面高光表现折射。',
+  metal: '黑白水银反射覆盖配色，保留原稿轮廓。',
+  kinetic: '实体轮廓上叠加游走粒子，可在大图上移动鼠标拨动。'
+};
 
 const presetControls = gradientPresets.map(preset => {
   const button = document.createElement('button');
@@ -75,6 +82,8 @@ function frameLink(id) {
 
 function setTheme(theme) {
   root.dataset.theme = theme;
+  const label = document.querySelector('#editor-theme-label');
+  if (label) label.textContent = theme === 'dark' ? '深色模式' : '浅色模式';
   themeChoices.forEach(button => button.setAttribute('aria-pressed', button.dataset.themeChoice === theme));
 }
 try {
@@ -131,9 +140,8 @@ for (const [index, source] of schemes.entries()) {
   schemePicker.append(choice);
 }
 
-function createEditor(scene, label) {
+function createEditor() {
   const fragment = editorTemplate.content.cloneNode(true);
-  const frame = fragment.querySelector('.editor-case');
   const surface = fragment.querySelector('.editor-surface');
   const viewport = fragment.querySelector('.editor-code');
   const selectionLayer = fragment.querySelector('.editor-selection-layer');
@@ -142,16 +150,30 @@ function createEditor(scene, label) {
   const tip = fragment.querySelector('.editor-tip');
   const tipLabel = fragment.querySelector('.tip-label');
   const status = fragment.querySelector('.editor-status');
+  const result = fragment.querySelector('.analysis-result');
   let timer;
   let selectedRange;
   let selectedLines;
+  let selectedText;
 
-  frame.dataset.scene = scene;
-  fragment.querySelector('.editor-caption').textContent = label;
-  tip.setAttribute('aria-label', label + ' · AI分析');
+  tip.setAttribute('aria-label', '分析所选 TypeScript 代码');
 
   function setPhase(phase) {
     surface.dataset.phase = phase;
+    studio.dataset.phase = phase;
+    materialEngine.setPhase(phase);
+    result.hidden = phase !== 'result';
+    if (phase === 'result') {
+      const features = [
+        { pattern: /\bfetch\s*\(/, label: '产品查询请求' },
+        { pattern: /response\.ok/, label: '响应状态检查' },
+        { pattern: /\.filter\s*\(/, label: '库存筛选' },
+        { pattern: /\bthrow\b/, label: '异常处理' }
+      ].filter(feature => feature.pattern.test(selectedText)).map(feature => feature.label);
+      result.querySelector('p').textContent = features.length
+        ? `选中的 ${selectedLines} 行包含${features.join('、')}。可继续检查接口数据结构和边界条件。`
+        : `已选中 ${selectedLines} 行、${selectedText.length} 个字符。当前选区可用于解释代码、检查边界条件或继续重构。`;
+    }
     tip.setAttribute('aria-busy', phase === 'running');
     tipLabel.textContent = phase === 'running' ? '分析中' : 'AI分析';
     const message = {
@@ -181,7 +203,7 @@ function createEditor(scene, label) {
     if (rectangles.length) {
       const right = Math.max(...rectangles.map(box => box.right));
       const top = Math.min(...rectangles.map(box => box.top));
-      viewport.style.setProperty('--tip-x', `${Math.max(7, Math.min(right - area.left + 8, area.width - 80))}px`);
+      viewport.style.setProperty('--tip-x', `${Math.max(8, Math.min(right - area.left + 8, area.width - 84))}px`);
       viewport.style.setProperty('--tip-y', `${Math.max(4, top - area.top - 26)}px`);
     }
   }
@@ -190,6 +212,7 @@ function createEditor(scene, label) {
     clearTimeout(timer);
     selectedRange = undefined;
     selectedLines = undefined;
+    selectedText = '';
     selectionLayer.replaceChildren();
     setPhase('idle');
   }
@@ -200,6 +223,7 @@ function createEditor(scene, label) {
     clearTimeout(timer);
     selectedRange = range.cloneRange();
     selectedLines = text.split('\n').length;
+    selectedText = text;
     drawSelection();
     setPhase('selected');
     if (!motionPreference.matches) {
@@ -210,7 +234,10 @@ function createEditor(scene, label) {
 
   function selectExample() {
     const range = document.createRange();
-    range.selectNodeContents(code);
+    const first = code.querySelector('[data-line="8"]');
+    const last = code.querySelector('[data-line="24"]');
+    range.setStartBefore(first);
+    range.setEndAfter(last);
     selectRange(range);
   }
 
@@ -228,7 +255,7 @@ function createEditor(scene, label) {
     if (!selectedRange || surface.dataset.phase === 'running') return;
     clearTimeout(timer);
     setPhase('running');
-    timer = setTimeout(() => setPhase('result'), 1850);
+    timer = setTimeout(() => setPhase('result'), 3400);
   }
   function play() {
     reset();
@@ -250,11 +277,13 @@ function createEditor(scene, label) {
   });
   tip.addEventListener('click', analyze);
   new ResizeObserver(drawSelection).observe(viewport);
-  document.querySelector('#editor-pair').append(fragment);
+  document.querySelector('#editor-demo').append(fragment);
   return { play, reset };
 }
 
-const editors = [createEditor('light','浅色编辑器'), createEditor('dark','深色编辑器')];
+const editors = [createEditor()];
+const materialEngine = window.createLogoMaterial(studio, motionPreference);
+setTheme(root.dataset.theme || 'dark');
 let previewTimer;
 
 function updateStudio() {
@@ -265,8 +294,7 @@ function updateStudio() {
   studio.dataset.paint = paint;
   studio.dataset.material = material;
   studio.dataset.flow = flowSetting.checked ? 'on' : 'off';
-  studio.dataset.breathe = breatheSetting.checked ? 'on' : 'off';
-  studio.dataset.tipOutline = Boolean(source.context.outlinedTip);
+  studio.dataset.particles = particleSetting.checked ? 'on' : 'off';
   studio.style.setProperty('--studio-logo', `url(${JSON.stringify(source.markUrl || source.url)})`);
   studio.style.setProperty('--paint-solid', soloColor.value);
   studio.style.setProperty('--paint-a', paint === 'solid' ? soloColor.value : gradientStart.value);
@@ -285,25 +313,33 @@ function updateStudio() {
   document.querySelector('#preview-summary').textContent = [
     gradientPresets[presetIndex]?.name ?? { original: '原稿色', solid: '单色', gradient: '自定义渐变' }[paint],
     materialNames[material],
-    ...[flowSetting.checked && '描边流光', breatheSetting.checked && '图标呼吸'].filter(Boolean)
+    ...[flowSetting.checked && 'Gemini 描边流光', particleSetting.checked && 'Meta AI 粒子化'].filter(Boolean)
   ].join(' · ');
-  const context = source.context;
-  const contextLink = document.querySelector('#context-link');
-  contextLink.href = frameLink(context.board);
-  contextLink.textContent = ['','方案一','方案二','方案三'][context.number] + '实际效果画板';
-  const contextNote = document.querySelector('#context-note');
-  contextNote.textContent = context.note || '';
-  contextNote.hidden = !context.note;
+  document.querySelector('#material-note').textContent = materialNotes[material];
+  materialEngine.update({
+    source: source.markUrl || source.url,
+    paint, material,
+    solid: soloColor.value,
+    start: gradientStart.value,
+    end: gradientEnd.value,
+    angle: Number(gradientAngle.value),
+    particles: particleSetting.checked
+  });
 }
 
 studioForm.addEventListener('input', updateStudio);
+document.querySelector('#preview-particles').addEventListener('click', () => {
+  particleSetting.checked = true;
+  updateStudio();
+  materialEngine.playParticles();
+});
 document.querySelectorAll('[data-recipe]').forEach(link => {
   link.addEventListener('click', () => {
     const mixed = link.dataset.recipe === 'mixed';
     studioForm.elements.paint.value = mixed ? 'gradient' : 'solid';
     if (!mixed) studioForm.elements.material.value = 'flat';
     flowSetting.checked = mixed;
-    breatheSetting.checked = false;
+    particleSetting.checked = false;
     updateStudio();
   });
 });
@@ -311,7 +347,7 @@ document.querySelector('#play-studio').addEventListener('click', () => {
   clearTimeout(previewTimer);
   studio.dataset.playing = 'true';
   editors.forEach(editor => editor.play());
-  previewTimer = setTimeout(() => { studio.dataset.playing = 'false'; }, 2500);
+  previewTimer = setTimeout(() => { studio.dataset.playing = 'false'; }, 4700);
 });
 document.querySelector('#studio-reset').addEventListener('click', () => {
   const selected = schemePicker.value;

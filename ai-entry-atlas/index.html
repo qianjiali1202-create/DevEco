@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="DevEco Code 功能入口设计评审。展示 Pixso 三套 Logo 方案，归纳竞品视觉规律，比较单色、渐变、描边流光和呼吸在 IDE 里的效果。">
+  <meta name="description" content="DevEco Code 功能入口设计评审。展示 Pixso 三套 Logo 方案，归纳竞品视觉规律，比较单色、渐变、材质、Gemini 描边流光和粒子化状态在 IDE 里的效果。">
   <title>DevEco Code · 功能入口 Logo 评审</title>
   <link rel="stylesheet" href="assets/intui-tokens.css">
   <link rel="stylesheet" href="site.css">
   <script defer src="logo-assets.js"></script>
+  <script defer src="material-engine.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body>
@@ -72,7 +73,7 @@
     </section>
 
     <section class="section studio-section" id="studio" aria-labelledby="studio-title">
-      <header class="section-head"><div><h2 id="studio-title">Logo 拓展</h2><p>选一个原稿，搭配渐变、材质和动效，在深浅编辑器里直接试用。</p></div></header>
+      <header class="section-head"><div><h2 id="studio-title">Logo 拓展</h2><p>为原稿搭配配色、材质与状态动效，在代码选区里试用。</p></div></header>
       <div class="studio">
         <form class="studio-controls" aria-label="Logo 搭配设置">
           <div class="studio-field">
@@ -102,30 +103,33 @@
           </fieldset>
           <fieldset class="studio-field">
             <legend>材质</legend>
-            <div class="swatch-grid material-options">
-              <label class="swatch-option"><input type="radio" name="material" value="flat" checked><span><i class="material-sample" data-material="flat"></i>平面</span></label>
-              <label class="swatch-option"><input type="radio" name="material" value="enamel"><span><i class="material-sample" data-material="enamel"></i>珐琅</span></label>
-              <label class="swatch-option"><input type="radio" name="material" value="glass"><span><i class="material-sample" data-material="glass"></i>玻璃</span></label>
-              <label class="swatch-option"><input type="radio" name="material" value="metal"><span><i class="material-sample" data-material="metal"></i>液态金属</span></label>
+            <div class="material-options">
+              <label class="swatch-option"><input type="radio" name="material" value="flat" checked><span><i class="material-sample" data-material="flat"></i><span><strong>原稿质感</strong><small>保留当前配色</small></span></span></label>
+              <label class="swatch-option"><input type="radio" name="material" value="flow"><span><i class="material-sample" data-material="flow"></i><span><strong>流光</strong><small>紫青叠片 · 柔光流线</small></span></span></label>
+              <label class="swatch-option"><input type="radio" name="material" value="glass"><span><i class="material-sample" data-material="glass"></i><span><strong>神经玻璃</strong><small>通透折射 · 冷光边缘</small></span></span></label>
+              <label class="swatch-option"><input type="radio" name="material" value="metal"><span><i class="material-sample" data-material="metal"></i><span><strong>去色液态金属</strong><small>黑白水银 · 曲面反射</small></span></span></label>
+              <label class="swatch-option"><input type="radio" name="material" value="kinetic"><span><i class="material-sample" data-material="kinetic"></i><span><strong>智粒动态</strong><small>实体轮廓 · 粒子游走</small></span></span></label>
             </div>
+            <p id="material-note" class="field-note" aria-live="polite">配色与材质可以独立搭配。</p>
           </fieldset>
           <fieldset class="studio-field motion-fields">
             <legend>动效</legend>
-            <label class="switch-row"><span><strong>描边流光</strong><small>分析时掠过按钮边缘</small></span><input type="checkbox" id="border-flow"></label>
-            <label class="switch-row"><span><strong>图标呼吸</strong><small>播放时轻微明暗变化</small></span><input type="checkbox" id="logo-breathe"></label>
+            <label class="switch-row"><span><strong>描边流光</strong><small>Gemini 输入框式多色柔光</small></span><input type="checkbox" id="border-flow"></label>
+            <label class="switch-row"><span><strong>Meta AI 粒子化</strong><small>解构、环绕，再聚合为 Logo</small></span><input type="checkbox" id="logo-particles"></label>
+            <button class="text-button" type="button" id="preview-particles">预览粒子化</button>
           </fieldset>
           <button class="text-button studio-reset" type="button" id="studio-reset">恢复原稿搭配</button>
         </form>
-        <div class="studio-preview" id="studio-preview" data-paint="original" data-material="flat" data-flow="off" data-breathe="off">
+        <div class="studio-preview" id="studio-preview" data-paint="original" data-material="flat" data-flow="off" data-particles="off">
           <div class="preview-top">
-            <div class="preview-stage" aria-hidden="true"><span class="studio-glyph"></span></div>
+            <div class="preview-stage" aria-label="所选 Logo 材质预览"><span class="studio-glyph" aria-hidden="true"></span><span class="preview-state" id="preview-state">原稿预览</span></div>
             <div class="preview-name"><h3 id="preview-name">应用预览</h3><p id="preview-summary" aria-live="polite"></p></div>
-            <button class="button primary" id="play-studio" type="button">播放选区示例</button>
+            <button class="button primary" id="play-studio" type="button">播放完整交互</button>
           </div>
           <p class="preview-guide">拖选任意一段代码，或点「框选示例」，再点击选区旁的「AI分析」。按 Esc 可清除选区。</p>
-          <div class="editor-pair" id="editor-pair" aria-label="浅色和深色的选区入口示例"></div>
-          <p class="studio-note">IDE 原尺寸 TIP 为 73 × 24 px，图标槽为 16 px。代码分析反馈为演示。</p>
-          <div class="source-link"><a id="context-link" target="_blank" rel="noopener noreferrer"></a><p id="context-note" hidden></p></div>
+          <div class="editor-demo" id="editor-demo" aria-label="跟随页面主题的代码选区示例"></div>
+          <p class="studio-note">TypeScript 代码可直接划选。TIP 保持 73 × 24 px，分析过程为交互演示。</p>
+          <div class="source-link"><a href="https://cinnnnnnndy.github.io/DevEco/demos/deveco-code-logo/index.html" target="_blank" rel="noopener noreferrer">四种材质参考</a><span>粒子状态参考你提供的 Meta AI 动图</span></div>
         </div>
       </div>
     </section>
@@ -143,22 +147,40 @@
 
   <template id="editor-template">
     <article class="editor-case">
-      <h4 class="editor-caption"></h4>
+      <div class="editor-caption"><span>实际效果</span><span id="editor-theme-label">深色模式</span></div>
       <div class="editor-surface" data-phase="idle">
-        <header class="editor-tab"><span>MainPage.ets</span><button class="editor-select" type="button">框选示例</button></header>
+        <header class="editor-tab"><span class="editor-file"><i>TS</i> product-service.ts</span><button class="editor-select" type="button">框选函数</button></header>
+        <div class="editor-breadcrumb">src <span>/</span> services <span>/</span> product-service.ts</div>
         <div class="editor-code">
           <div class="editor-selection-layer" aria-hidden="true"></div>
           <button type="button" class="editor-tip"><span class="studio-glyph" aria-hidden="true"></span><span class="tip-label">AI分析</span>
-            <svg class="tip-flow" viewBox="0 0 73 24" aria-hidden="true">
-              <rect class="flow-trail" x="1" y="1" width="71" height="22" rx="4.5" pathLength="100"></rect>
-              <rect class="flow-head" x="1" y="1" width="71" height="22" rx="4.5" pathLength="100"></rect>
-            </svg>
           </button>
-          <pre tabindex="0" aria-label="可框选的示例代码"><code><span class="code-row" data-line="27"><b>@Entry</b></span>
-<span class="code-row" data-line="28">struct <b>MainPage</b> {</span>
-<span class="code-row" data-line="29">  @State currentIndex = 0</span>
-<span class="code-row" data-line="30">}</span></code></pre>
+          <pre tabindex="0" aria-label="可划选的 TypeScript 产品查询代码"><code><span class="code-row" data-line="1"><b>type</b> Product = {</span>
+<span class="code-row" data-line="2">  id: string;</span>
+<span class="code-row" data-line="3">  name: string;</span>
+<span class="code-row" data-line="4">  price: number;</span>
+<span class="code-row" data-line="5">  inStock: boolean;</span>
+<span class="code-row" data-line="6">};</span>
+<span class="code-row" data-line="7"> </span>
+<span class="code-row" data-line="8"><b>export</b> <b>async</b> <b>function</b> loadProducts(</span>
+<span class="code-row" data-line="9">  query: string,</span>
+<span class="code-row" data-line="10">  signal?: AbortSignal,</span>
+<span class="code-row" data-line="11">): Promise&lt;Product[]&gt; {</span>
+<span class="code-row" data-line="12">  <b>const</b> params = <b>new</b> URLSearchParams({ q: query.trim() });</span>
+<span class="code-row" data-line="13">  <b>const</b> response = <b>await</b> fetch(`/api/products?${params}`, {</span>
+<span class="code-row" data-line="14">    signal,</span>
+<span class="code-row" data-line="15">    headers: { Accept: &#x27;application/json&#x27; },</span>
+<span class="code-row" data-line="16">  });</span>
+<span class="code-row" data-line="17"> </span>
+<span class="code-row" data-line="18">  <b>if</b> (!response.ok) {</span>
+<span class="code-row" data-line="19">    <b>throw</b> <b>new</b> Error(`Request failed (${response.status})`);</span>
+<span class="code-row" data-line="20">  }</span>
+<span class="code-row" data-line="21"> </span>
+<span class="code-row" data-line="22">  <b>const</b> products: Product[] = <b>await</b> response.json();</span>
+<span class="code-row" data-line="23">  <b>return</b> products.filter(product =&gt; product.inStock);</span>
+<span class="code-row" data-line="24">}</span></code></pre>
         </div>
+        <div class="analysis-result" hidden><strong>选区分析完成</strong><p></p></div>
         <p class="editor-status" role="status">划选代码以显示 AI分析</p>
       </div>
     </article>
