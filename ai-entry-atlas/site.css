@@ -39,6 +39,8 @@ img { display: block; max-width: 100%; }
 .lead h1 { font-size: clamp(2.5rem, 5.9vw, 5rem); line-height: 1.06; letter-spacing: -.045em; margin: 8px 0 14px; font-weight: 760; }
 .lead p:last-child { color: var(--muted); max-width: 41em; }
 .lead-link { margin-bottom: 2px; }
+.lead .author-credit { display: flex; align-items: center; gap: 12px; margin-top: 22px; color: var(--muted); font-size: .875rem; }
+.author-credit strong { color: var(--ink); font-weight: 650; }
 .button { display: inline-flex; justify-content: center; align-items: center; min-height: 40px; border: 1px solid var(--edge); border-radius: 8px; padding: 7px 12px; color: var(--ink); background: var(--soft); text-decoration: none; font-size: .875rem; font-weight: 650; white-space: nowrap; }
 .button:hover { color: var(--accent); background: var(--accent-tint); }
 .button.primary { background: var(--accent-tint); color: var(--accent); }
