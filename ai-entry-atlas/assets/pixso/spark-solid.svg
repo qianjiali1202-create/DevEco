@@ -1,0 +1,10 @@
+<svg viewBox="0 0 516 516" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="516.000000" height="516.000000" fill="none">
+	<defs>
+		<linearGradient id="paint_linear_1" x1="4.20559692" x2="536.212646" y1="84.8359375" y2="124.362045" gradientUnits="userSpaceOnUse">
+			<stop stop-color="rgb(85,83,255)" offset="0.0262498464" stop-opacity="1" />
+			<stop stop-color="rgb(191,66,254)" offset="1" stop-opacity="1" />
+		</linearGradient>
+	</defs>
+	<rect id="容器 4" width="516.000000" height="516.000000" x="0.000000" y="0.000000" />
+	<path id="星形 4" d="M266.673 45.008C288.656 147.378 368.622 227.344 470.992 249.327C480.336 251.333 480.336 264.666 470.992 266.673C368.622 288.655 288.655 368.622 266.673 470.991C264.666 480.336 251.333 480.336 249.327 470.991C227.344 368.622 147.378 288.655 45.0082 266.673C35.6638 264.666 35.6638 251.333 45.0082 249.327C147.378 227.344 227.344 147.378 249.327 45.008C251.333 35.6635 264.666 35.6636 266.673 45.008Z" fill="url(#paint_linear_1)" fill-rule="evenodd" />
+</svg>

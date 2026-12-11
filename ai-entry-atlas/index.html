@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DevEco Code 功能入口设计评审。展示 Pixso 三套 Logo 方案，归纳竞品视觉规律，比较单色、渐变、描边流光和呼吸在 IDE 里的效果。">
+  <title>DevEco Code · 功能入口 Logo 评审</title>
+  <link rel="stylesheet" href="assets/intui-tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="logo-assets.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#schemes">跳至方案展示</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#schemes"><strong>DevEco Code</strong><span>功能入口设计</span></a>
+      <nav class="nav" aria-label="页面目录"><a href="#schemes">方案展示</a><a href="#visual">竞品结论</a><a href="#studio">Logo 拓展</a></nav>
+      <div class="theme-pick" aria-label="网站主题" role="group"><button type="button" data-theme-choice="dark" aria-pressed="true">深色</button><button type="button" data-theme-choice="light" aria-pressed="false">浅色</button></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="schemes-section" id="schemes" aria-labelledby="scheme-title">
+      <header class="lead">
+        <div><p class="lead-label">DevEco Code · 方案评审</p><h1 id="scheme-title">功能入口 Logo</h1><p>从品牌 C 到通用星芒。沿用 Pixso 原稿，比较三套设计方向在 IDE 入口里的识别方式。</p></div>
+        <a class="button lead-link" id="pixso-link" href="https://pixso.cn/app/design/WVuHewCGDghoYAr0yZ94vw?showQuickFrame=true&amp;new=1&amp;icon_type=1&amp;page-id=0%3A1" target="_blank" rel="noopener noreferrer">查看 Pixso 设计稿</a>
+      </header>
+      <div class="scheme-toolbar">
+        <h2>当前方案 <span>三套方向 · 四个图形</span></h2>
+        <div class="layout-options theme-pick" role="group" aria-label="方案展示布局"><button type="button" data-layout="pairs" aria-pressed="true">两列精看</button><button type="button" data-layout="all" aria-pressed="false">四列对照</button></div>
+      </div>
+      <div class="scheme-grid" id="scheme-grid" data-layout="pairs" aria-label="Pixso 方案与设计理念"></div>
+      <noscript><p>启用 JavaScript 可查看方案原稿和操作 Logo 拓展预览。</p></noscript>
+    </section>
+
+    <section class="section" id="visual" aria-labelledby="visual-title">
+      <header class="section-head"><div><h2 id="visual-title">竞品结论</h2><p>从 Figma、Google Docs、ChatGPT 等产品的真实入口，归纳三个可以独立使用或组合的视觉线索。</p></div></header>
+      <div class="study-grid">
+        <article class="study-card">
+          <header><h3>形状让人认出 AI 入口</h3></header>
+          <div class="figure-pair">
+            <figure><div class="evidence"><img loading="lazy" src="assets/shape-figma.jpg" width="98" height="73" alt="Figma 选区边的蓝底白色四角星，悬浮标签为 Agents"></div><figcaption>Figma · Agents</figcaption></figure>
+            <figure><div class="evidence"><img loading="lazy" src="assets/google-gemini-entry.jpg" width="243" height="79" alt="Google Docs 顶栏 Share 按钮右边的单色四角星"></div><figcaption>Google Docs · Ask Gemini</figcaption></figure>
+          </div>
+          <p class="study-body">Figma 的蓝底白星芒与 Google Docs 顶栏的单色星芒都用同一种四角轮廓提示入口。已有品牌主形时，可以像 Figma 那样借一个清楚的星芒形状，也可以把它缩小作为 C 的附加线索。</p>
+          <footer class="sources"><a href="https://forum.figma.com/share-your-feedback-26/the-icon-for-the-new-figma-agent-is-in-the-worst-spot-54260" target="_blank" rel="noopener noreferrer">Figma 截图来源</a><a href="https://workspace.google.com/blog/product-announcements/reimagining-content-creation" target="_blank" rel="noopener noreferrer">Google 官方界面</a></footer>
+        </article>
+        <article class="study-card">
+          <header><h3>局部上色让入口更好找</h3></header>
+          <div class="figure-pair">
+            <figure><div class="evidence"><img loading="lazy" src="assets/gradient-miro.jpg" width="388" height="155" alt="Miro 以紫蓝渐变底板区分星芒图标和相邻单色工具"></div><figcaption>Miro · 紫蓝渐变</figcaption></figure>
+            <figure><div class="evidence"><img loading="lazy" src="assets/figma.jpg" width="366" height="119" alt="Figma 在选区附近用蓝色图标框承载白色星芒"></div><figcaption>Figma · 单色底板</figcaption></figure>
+          </div>
+          <p class="study-body">Miro 用紫蓝渐变和单色格式工具拉开差异，Figma 用局部蓝色底板也能取得类似的视觉层级。单色和渐变都可以使用，先控制上色面积，再决定是否需要额外的色相变化。</p>
+          <footer class="sources"><a href="https://help.miro.com/hc/en-us/articles/20164660410898-Docs-in-Miro" target="_blank" rel="noopener noreferrer">Miro 官方截图</a><a href="https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files" target="_blank" rel="noopener noreferrer">Figma 功能说明</a></footer>
+        </article>
+        <article class="study-card">
+          <header><h3>动态反馈提示入口何时响应</h3></header>
+          <div class="figure-pair">
+            <figure><div class="evidence"><img loading="lazy" src="assets/motion-chatgpt.jpg" width="462" height="159" alt="ChatGPT 图片编辑动图的一帧，点击处的编号与输入框紧邻"></div><figcaption>ChatGPT Images · 点击后出现标记</figcaption></figure>
+            <figure><div class="evidence frame-pair"><img loading="lazy" src="assets/motion-slack-a.jpg" width="338" height="246" alt="Slack 摘要处理中，星芒左侧亮起"><img loading="lazy" src="assets/motion-slack-b.jpg" width="338" height="246" alt="Slack 摘要处理中，亮段沿星芒轮廓移动"></div><figcaption>Slack · 两帧处理中反馈</figcaption></figure>
+          </div>
+          <p class="study-body">ChatGPT Images 的点击位置先出现编号，再出现指令框，变化集中在作用对象附近。Slack 的演示在摘要处理中才让亮段沿星芒移动。两者分别对应一次响应和持续处理。</p>
+          <footer class="sources"><a href="https://help.openai.com/en/articles/11084440-images-in-chatgpt" target="_blank" rel="noopener noreferrer">ChatGPT 官方说明</a><a href="assets/chatgpt-entry.gif" target="_blank" rel="noopener noreferrer">ChatGPT 动图</a><a href="assets/slack-motion-demo.mp4" target="_blank" rel="noopener noreferrer">Slack 官方演示</a></footer>
+        </article>
+      </div>
+      <div class="mix-guide" aria-label="三种视觉线索的独立与组合用法">
+        <div><h3>单独使用</h3><p>Google Docs 的单色星芒示范了形状单用。已有熟悉的图标时，也可以只加局部配色，或只在处理时增加动效。</p><a href="#studio" class="mix-link" data-recipe="solid">试单色静态</a></div>
+        <div><h3>组合使用</h3><p>Figma 把星芒和蓝色底板叠在一起。DevEco Code 可以用 C＋小星芒建立识别，再加局部渐变。选区分析开始后才加入描边流光。</p><a href="#studio" class="mix-link" data-recipe="mixed">试渐变与流光</a></div>
+      </div>
+    </section>
+
+    <section class="section studio-section" id="studio" aria-labelledby="studio-title">
+      <header class="section-head"><div><h2 id="studio-title">Logo 拓展</h2><p>选一个原稿，搭配渐变、材质和动效，在深浅编辑器里直接试用。</p></div></header>
+      <div class="studio">
+        <form class="studio-controls" aria-label="Logo 搭配设置">
+          <div class="studio-field">
+            <label for="studio-choice">方案</label>
+            <select id="studio-choice"></select>
+          </div>
+          <fieldset class="studio-field">
+            <legend>配色</legend>
+            <div class="choice-row">
+              <label><input type="radio" name="paint" value="original" checked><span>原稿色</span></label>
+              <label><input type="radio" name="paint" value="solid"><span>单色</span></label>
+              <label><input type="radio" name="paint" value="gradient"><span>渐变</span></label>
+            </div>
+            <div id="solid-settings" class="palette-row" hidden>
+              <label class="palette-cell" for="solo-color"><span>图标颜色</span><span class="palette-value"><input type="color" id="solo-color" value="#745af5"><output for="solo-color">#745AF5</output></span></label>
+            </div>
+            <div class="swatch-label" id="gradient-presets-label">渐变预设</div>
+            <div id="gradient-presets" class="swatch-grid" role="group" aria-labelledby="gradient-presets-label"></div>
+            <details id="gradient-settings" class="custom-gradient" hidden>
+              <summary>自定义渐变</summary>
+              <div class="palette-row">
+                <label class="palette-cell" for="gradient-start"><span>起始色</span><span class="palette-value"><input type="color" id="gradient-start" value="#5553ff"><output for="gradient-start">#5553FF</output></span></label>
+                <label class="palette-cell" for="gradient-end"><span>结束色</span><span class="palette-value"><input type="color" id="gradient-end" value="#bf42fe"><output for="gradient-end">#BF42FE</output></span></label>
+                <label class="palette-angle" for="gradient-angle"><span>方向</span><select id="gradient-angle"><option value="130">斜向</option><option value="90">横向</option><option value="180">纵向</option></select></label>
+              </div>
+            </details>
+          </fieldset>
+          <fieldset class="studio-field">
+            <legend>材质</legend>
+            <div class="swatch-grid material-options">
+              <label class="swatch-option"><input type="radio" name="material" value="flat" checked><span><i class="material-sample" data-material="flat"></i>平面</span></label>
+              <label class="swatch-option"><input type="radio" name="material" value="enamel"><span><i class="material-sample" data-material="enamel"></i>珐琅</span></label>
+              <label class="swatch-option"><input type="radio" name="material" value="glass"><span><i class="material-sample" data-material="glass"></i>玻璃</span></label>
+              <label class="swatch-option"><input type="radio" name="material" value="metal"><span><i class="material-sample" data-material="metal"></i>液态金属</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="studio-field motion-fields">
+            <legend>动效</legend>
+            <label class="switch-row"><span><strong>描边流光</strong><small>分析时掠过按钮边缘</small></span><input type="checkbox" id="border-flow"></label>
+            <label class="switch-row"><span><strong>图标呼吸</strong><small>播放时轻微明暗变化</small></span><input type="checkbox" id="logo-breathe"></label>
+          </fieldset>
+          <button class="text-button studio-reset" type="button" id="studio-reset">恢复原稿搭配</button>
+        </form>
+        <div class="studio-preview" id="studio-preview" data-paint="original" data-material="flat" data-flow="off" data-breathe="off">
+          <div class="preview-top">
+            <div class="preview-stage" aria-hidden="true"><span class="studio-glyph"></span></div>
+            <div class="preview-name"><h3 id="preview-name">应用预览</h3><p id="preview-summary" aria-live="polite"></p></div>
+            <button class="button primary" id="play-studio" type="button">播放选区示例</button>
+          </div>
+          <p class="preview-guide">拖选任意一段代码，或点「框选示例」，再点击选区旁的「AI分析」。按 Esc 可清除选区。</p>
+          <div class="editor-pair" id="editor-pair" aria-label="浅色和深色的选区入口示例"></div>
+          <p class="studio-note">IDE 原尺寸 TIP 为 73 × 24 px，图标槽为 16 px。代码分析反馈为演示。</p>
+          <div class="source-link"><a id="context-link" target="_blank" rel="noopener noreferrer"></a><p id="context-note" hidden></p></div>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer"><span>DevEco Code · 功能入口设计评审</span><a href="#schemes">返回方案</a></footer>
+  </main>
+
+  <template id="scheme-card-template">
+    <article class="scheme-card">
+      <header class="scheme-card-head"><div><p class="scheme-label"></p><h3></h3></div><a class="scheme-source" target="_blank" rel="noopener noreferrer">原稿画板</a></header>
+      <div class="scheme-stage"><div class="scheme-tile"><img class="scheme-mark" alt=""></div></div>
+      <div class="scheme-copy"><h4>设计理念</h4><p class="scheme-idea"></p><p class="scheme-entry"></p></div>
+      <footer class="scheme-card-foot"><div class="scheme-sizes" aria-label="同一图形的 40、24 和 16 像素预览"><span><img width="40" height="40" alt=""><b>40 px</b></span><span><img width="24" height="24" alt=""><b>24 px</b></span><span><img width="16" height="16" alt=""><b>16 px</b></span></div><a class="button scheme-try" href="#studio">试搭此方案</a></footer>
+    </article>
+  </template>
+
+  <template id="editor-template">
+    <article class="editor-case">
+      <h4 class="editor-caption"></h4>
+      <div class="editor-surface" data-phase="idle">
+        <header class="editor-tab"><span>MainPage.ets</span><button class="editor-select" type="button">框选示例</button></header>
+        <div class="editor-code">
+          <div class="editor-selection-layer" aria-hidden="true"></div>
+          <button type="button" class="editor-tip"><span class="studio-glyph" aria-hidden="true"></span><span class="tip-label">AI分析</span>
+            <svg class="tip-flow" viewBox="0 0 73 24" aria-hidden="true">
+              <rect class="flow-trail" x="1" y="1" width="71" height="22" rx="4.5" pathLength="100"></rect>
+              <rect class="flow-head" x="1" y="1" width="71" height="22" rx="4.5" pathLength="100"></rect>
+            </svg>
+          </button>
+          <pre tabindex="0" aria-label="可框选的示例代码"><code><span class="code-row" data-line="27"><b>@Entry</b></span>
+<span class="code-row" data-line="28">struct <b>MainPage</b> {</span>
+<span class="code-row" data-line="29">  @State currentIndex = 0</span>
+<span class="code-row" data-line="30">}</span></code></pre>
+        </div>
+        <p class="editor-status" role="status">划选代码以显示 AI分析</p>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
