@@ -7,10 +7,10 @@
   <meta name="description" content="DevEco Code 功能入口设计评审。展示 Pixso 三套 Logo 方案，归纳竞品视觉规律，比较单色、渐变、材质、Gemini 描边流光和粒子化状态在 IDE 里的效果。">
   <title>DevEco Code · 功能入口 Logo 评审</title>
   <link rel="stylesheet" href="assets/intui-tokens.css">
-  <link rel="stylesheet" href="site.css?v=20261211-author">
+  <link rel="stylesheet" href="site.css?v=20261211-entry-preview">
   <script defer src="logo-assets.js"></script>
   <script defer src="material-engine.js?v=20261211-materials"></script>
-  <script defer src="site.js?v=20261211-materials"></script>
+  <script defer src="site.js?v=20261211-entry-preview"></script>
 </head>
 <body>
   <a class="skip" href="#schemes">跳至方案展示</a>
@@ -129,7 +129,7 @@
           </div>
           <p class="preview-guide">拖选任意一段代码，或点「框选函数」，再点击选区旁的「AI分析」。按 Esc 可清除选区。</p>
           <div class="editor-demo" id="editor-demo" aria-label="跟随页面主题的代码选区示例"></div>
-          <p class="studio-note">TypeScript 代码可直接划选。TIP 保持 73 × 24 px，分析过程为交互演示。</p>
+          <p class="studio-note">入口按 150% 放大展示，实际尺寸为 73 × 24 px。TypeScript 代码可直接划选，分析过程为交互演示。</p>
           <div class="source-link"><a href="https://cinnnnnnndy.github.io/DevEco/demos/deveco-code-logo/index.html" target="_blank" rel="noopener noreferrer">四种材质参考</a><span>粒子状态参考你提供的 Meta AI 动图</span></div>
         </div>
       </div>
@@ -154,7 +154,7 @@
         <div class="editor-breadcrumb">src <span>/</span> services <span>/</span> product-service.ts</div>
         <div class="editor-code">
           <div class="editor-selection-layer" aria-hidden="true"></div>
-          <button type="button" class="editor-tip"><span class="studio-glyph" aria-hidden="true"></span><span class="tip-label">AI分析</span>
+          <button type="button" class="editor-tip"><span class="tip-glow" aria-hidden="true"></span><span class="studio-glyph" aria-hidden="true"></span><span class="tip-label">AI分析</span>
           </button>
           <pre tabindex="0" aria-label="可划选的 TypeScript 产品查询代码"><code><span class="code-row" data-line="1"><b>type</b> Product = {</span>
 <span class="code-row" data-line="2">  id: string;</span>

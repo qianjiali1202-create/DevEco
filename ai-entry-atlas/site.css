@@ -185,24 +185,28 @@ img { display: block; max-width: 100%; }
 .editor-code pre ::selection { color: var(--editor-ink); background: var(--editor-selection); }
 .editor-selection-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .editor-selection-layer span { position: absolute; background: var(--editor-selection); }
-.editor-tip { position: absolute; top: var(--tip-y,4px); left: var(--tip-x,7px); z-index: 1; display: inline-flex; align-items: center; gap: 4px; width: 73px; height: 24px; border-radius: 8px; border: 1px solid var(--editor-border); background: var(--tip-surface); box-shadow: 0 3px 10px #00000012; padding: 0 3px; color: var(--editor-ink); font: 13px/20px var(--font-ui); white-space: nowrap; }
+.editor-tip { --entry-preview-scale: 1.5; position: absolute; top: var(--tip-y,4px); left: var(--tip-x,7px); z-index: 1; display: inline-flex; align-items: center; gap: 4px; width: 73px; height: 24px; scale: var(--entry-preview-scale); transform-origin: top left; border-radius: 8px; border: 1px solid var(--editor-border); background: var(--tip-surface); box-shadow: 0 3px 10px #00000012; padding: 0 3px; color: var(--editor-ink); font: 13px/20px var(--font-ui); white-space: nowrap; }
 .editor-tip .studio-glyph, .editor-tip .tip-label { position: relative; z-index: 1; }
 .editor-status { min-height: 42px; display: grid; align-content: center; padding: 9px 18px; border-top: 1px solid var(--editor-border); color: var(--editor-muted); font-size: .75rem; line-height: 1.5; }
 .editor-surface[data-phase="idle"] .editor-tip { visibility: hidden; }
 .editor-surface[data-phase="running"] .editor-status { color: var(--editor-accent); }
 .editor-surface[data-phase="result"] .editor-status { color: var(--editor-ink); }
 @property --gemini-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.editor-tip::before, .editor-tip::after { content: ""; position: absolute; pointer-events: none; opacity: 0; border-radius: inherit; }
-.editor-tip::before { inset: -3px; background: conic-gradient(from var(--gemini-angle),#4285f4,#c3a6fa 18%,#f6a8c9 30%,#e88498 42%,#f9d8bb 52%,#8cbeff 68%,#4285f4 85%); filter: blur(5px); z-index: -1; }
-.editor-tip::after { inset: -1px; padding: 1.3px; background: conic-gradient(from var(--gemini-angle),#4285f4,#bda3fa 20%,#ed9fc7 36%,#f9d6bc 52%,#7eb9ff 72%,#4285f4); mask: linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0); }
+.tip-glow::before, .editor-tip::after { content: ""; position: absolute; pointer-events: none; opacity: 0; border-radius: inherit; }
+/* Compensate for preview zoom so the visible outline stays at half its former width. */
+.tip-glow { position: absolute; inset: calc(-1.5px / var(--entry-preview-scale)); border-radius: inherit; pointer-events: none; opacity: 0; filter: blur(calc(2.5px / var(--entry-preview-scale))); }
+.tip-glow::before { inset: 0; padding: calc(.65px / var(--entry-preview-scale)); background: conic-gradient(from var(--gemini-angle),#4285f4,#c3a6fa 18%,#f6a8c9 30%,#e88498 42%,#f9d8bb 52%,#8cbeff 68%,#4285f4 85%); mask: linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0); opacity: 1; }
+.editor-tip::after { inset: calc(-.5px / var(--entry-preview-scale)); padding: calc(.65px / var(--entry-preview-scale)); background: conic-gradient(from var(--gemini-angle),#4285f4,#bda3fa 20%,#ed9fc7 36%,#f9d6bc 52%,#7eb9ff 72%,#4285f4); mask: linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0); }
+.studio-preview[data-flow="on"] .editor-surface:is([data-phase="selected"],[data-phase="running"]) .editor-tip { border-color: transparent; }
 .studio-preview[data-flow="on"] .editor-surface:is([data-phase="selected"],[data-phase="running"]) .editor-tip::after { opacity: 1; animation: gemini-flow 3s linear infinite; }
-.studio-preview[data-flow="on"] .editor-surface[data-phase="running"] .editor-tip::before { opacity: .8; animation: gemini-flow 3s linear infinite; }
+.studio-preview[data-flow="on"] .editor-surface[data-phase="running"] .tip-glow { opacity: .8; }
+.studio-preview[data-flow="on"] .editor-surface[data-phase="running"] .tip-glow::before { animation: gemini-flow 3s linear infinite; }
 @keyframes gemini-flow { to { --gemini-angle: 360deg; } }
 .analysis-result { margin: 0 18px 18px; padding: 16px 18px; border: 1px solid var(--editor-border); border-left: 3px solid var(--editor-accent); border-radius: 8px; background: var(--editor-tab); }
 .analysis-result strong { font-size: .8125rem; }
 .analysis-result p { margin-top: 5px; color: var(--editor-muted); font-size: .8125rem; line-height: 1.8; }
 @media (prefers-reduced-motion: reduce) {
-  .studio-preview[data-flow="on"] .editor-tip::before,
+  .studio-preview[data-flow="on"] .tip-glow::before,
   .studio-preview[data-flow="on"] .editor-tip::after { animation: none !important; }
 }
 .studio-note, .source-link { color: var(--muted); font-size: .8125rem; }

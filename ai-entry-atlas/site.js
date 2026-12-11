@@ -203,8 +203,11 @@ function createEditor() {
     if (rectangles.length) {
       const right = Math.max(...rectangles.map(box => box.right));
       const top = Math.min(...rectangles.map(box => box.top));
-      viewport.style.setProperty('--tip-x', `${Math.max(8, Math.min(right - area.left + 8, area.width - 84))}px`);
-      viewport.style.setProperty('--tip-y', `${Math.max(4, top - area.top - 26)}px`);
+      const scale = Number.parseFloat(getComputedStyle(tip).scale) || 1;
+      const tipWidth = tip.offsetWidth * scale;
+      const tipHeight = tip.offsetHeight * scale;
+      viewport.style.setProperty('--tip-x', `${Math.max(8, Math.min(right - area.left + 8, area.width - tipWidth - 8))}px`);
+      viewport.style.setProperty('--tip-y', `${Math.max(4, top - area.top - tipHeight - 8)}px`);
     }
   }
 
