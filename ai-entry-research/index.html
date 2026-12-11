@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="钱佳丽">
+  <meta name="description" content="比较 Figma、Google Docs、Apple Intelligence、ChatGPT、Copilot 等产品如何在功能入口表达 AI，从视觉、交互和用户感知三个维度拆解。">
+  <meta name="theme-color" content="#101b37">
+  <title>AI 功能入口设计研究</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/intui-tokens.css">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="assets/intui-icons.js"></script>
+  <script defer src="cases.js"></script>
+  <script defer src="site.js"></script>
+  <script defer src="visual-study.js"></script>
+</head>
+<body>
+  <a class="skip" href="#overview">跳至研究内容</a>
+  <header class="masthead">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><span></span></span> AI 功能入口<span class="brand-label">设计研究</span></a>
+    <a class="account" href="https://github.com/qianjiali1202-create" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <p class="nav-heading">研究目录</p>
+      <nav class="nav" aria-label="研究目录">
+        <a href="#overview" aria-current="location"><span class="nav-sign" aria-hidden="true">◫</span>研究总览</a>
+        <a href="#visual"><span class="nav-sign" aria-hidden="true">✦</span>视觉拆解</a>
+        <a href="#cases"><span class="nav-sign" aria-hidden="true">⊞</span>案例库</a>
+        <a href="#compare"><span class="nav-sign" aria-hidden="true">⊟</span>横向对比</a>
+        <a href="#motion"><span class="nav-sign" aria-hidden="true">▷</span>截图动效</a>
+        <a href="#ide"><span class="nav-sign" aria-hidden="true">⌁</span>IDE 启示</a>
+      </nav>
+      <div class="sidebar-note"><span class="nav-heading">研究方法</span><p>公开界面与帮助资料</p><p>感知分析为待验证推断</p><time datetime="2026-12-10">2026.12.10</time></div>
+    </aside>
+
+    <main id="overview">
+      <section class="hero" aria-labelledby="title">
+        <div class="hero-content">
+          <p class="eyebrow">跨平台 UX 研究</p>
+          <h1 id="title">功能入口如何<br class="wide-break">让人感到是 AI？</h1>
+          <p class="hero-description">对照 12 个真实案例，拆解用户在点按前看到什么、知道能做什么，以及如何判断 AI 会处理哪一部分内容。</p>
+          <p class="hero-credit">研究整理 · 钱佳丽</p>
+          <div class="hero-actions"><a class="button primary" href="#visual">看视觉拆解</a><a class="button hero-secondary" href="#cases">浏览案例</a></div>
+        </div>
+        <div class="hero-evidence" aria-label="两例真实界面摘录">
+          <a class="evidence-card first-evidence" href="#case-figma"><span><b>Figma Design</b><small>选区附近 · 星芒入口</small></span><img src="assets/figma.jpg" width="366" height="119" alt="Figma 选区旁出现蓝色 Agents 星芒"></a>
+          <a class="evidence-card second-evidence" href="#case-chatgpt"><span><b>ChatGPT Images</b><small>图上定位 · 发出指令</small></span><img src="assets/chatgpt.jpg" width="660" height="237" alt="ChatGPT 图上编号标记旁的输入框"></a>
+        </div>
+      </section>
+
+      <section class="lenses" aria-label="研究发现">
+        <article><h2><span class="lens-icon visual-icon" aria-hidden="true">✦</span>视觉 · 识别是谁</h2><p>星芒的位置改变图标语义，渐变的面积改变视觉权重。动作触发后的短反馈能提示入口与选区有关。</p></article>
+        <article><h2><span class="lens-icon interaction-icon" aria-hidden="true">⌁</span>交互 · 指明作用范围</h2><p>浮钮跟着选区，通常也指向选区。顶栏入口、贴图标记和摘要范围菜单，分别回应整页、局部和时间范围。</p></article>
+        <article><h2><span class="lens-icon perception-icon" aria-hidden="true">◉</span>感知 · 建立点前预期</h2><p>认得 AI 和敢不敢点是两个判断。用户需要猜得出要处理的对象，以及结果是解释、建议还是修改。</p></article>
+      </section>
+
+      <section class="section" id="visual" aria-labelledby="visual-title">
+        <header class="section-head visual-head">
+          <div><h2 id="visual-title">AI 感的视觉拆解</h2><p>形状决定用户先认出什么，渐变改变入口的显眼程度，动效则发生在某个具体时刻。三者各自会影响用户对入口的判断。</p></div>
+        </header>
+        <nav class="visual-jumps" aria-label="视觉拆解目录">
+          <a href="#icon-shape">图标形状</a><a href="#icon-color">渐变与质感</a><a href="#entry-motion">动效时机</a><a href="#visual-demo">同一选区试选</a>
+        </nav>
+
+        <article class="visual-chapter" id="icon-shape" aria-labelledby="shape-title">
+          <div class="chapter-head"><h3 id="shape-title">图标形状</h3><p>把图标缩到工具条大小，先看剪影，再看星芒是主形还是附加符号。</p></div>
+          <div class="specimen-grid">
+            <figure class="specimen">
+              <div class="specimen-media shape-specimen"><img loading="lazy" src="assets/shape-figma.jpg" width="98" height="73" alt="Figma 蓝色方底上的白色四角星芒，悬停文案为 Agents"></div>
+              <figcaption><h4>独立星芒</h4><p>Figma 用白色四角星芒做主形，蓝色底板让轮廓在画布中显出来。静态入口只有图形，Agents 通过悬停来说明。</p><a href="#case-figma">Figma 原始案例</a></figcaption>
+            </figure>
+            <figure class="specimen">
+              <div class="specimen-media shape-specimen"><img loading="lazy" src="assets/shape-powerpoint.jpg" width="237" height="49" alt="PowerPoint Auto-rewrite 前的笔形图标，左上角带小星芒"></div>
+              <figcaption><h4>工具形＋小星芒</h4><p>PowerPoint 先保留笔的剪影，把小星芒放在笔旁。笔指向编辑，星芒提示这一项有智能能力，Auto-rewrite 说明要执行的动作。</p><a href="#case-powerpoint">PowerPoint 原始案例</a></figcaption>
+            </figure>
+            <figure class="specimen">
+              <div class="specimen-media shape-specimen"><img loading="lazy" src="assets/shape-word.jpg" width="84" height="38" alt="Word 白色浮钮上黑色线框灯泡与 Explain 文案"></div>
+              <figcaption><h4>任务图标＋动作词</h4><p>Word 直接用线框灯泡和 Explain。第一次看见时可以从文案猜出动作，Copilot 的归属则需要在后续界面确认。</p><a href="#case-word">Word 原始案例</a></figcaption>
+            </figure>
+          </div>
+          <p class="chapter-takeaway"><strong>用于 C 图标时</strong>　先保住 C 的开口与轮廓。若加星芒，放在开口外侧做次要符号。把图标缩到约 16 px、去掉颜色后，仍要能读出 C。</p>
+        </article>
+
+        <article class="visual-chapter" id="icon-color" aria-labelledby="color-title">
+          <div class="chapter-head"><h3 id="color-title">渐变与质感</h3><p>渐变落在图标、按钮底板或状态上，影响的是不同层级的注意力。</p></div>
+          <div class="retro-grid">
+            <figure class="specimen">
+              <div class="specimen-media color-specimen"><img loading="lazy" src="assets/gradient-miro.jpg" width="388" height="155" alt="Miro 工具条的黑白评论图标与紫蓝渐变底的白色星芒并列"></div>
+              <figcaption><h4>Miro · 用颜色区分入口</h4><p>紫蓝渐变落在星芒的方形底板，旁边的普通格式工具为单色。同一工具条内，局部色差把 AI 入口分出来。</p><a href="#case-miro">Miro 原始案例</a></figcaption>
+            </figure>
+            <figure class="specimen">
+              <div class="specimen-media old-zoom" aria-label="两枚 Zoom 历史官方图标的颜色对照">
+                <span><img loading="lazy" src="assets/zoom-off.png" width="24" height="24" alt="灰色星芒">未启用</span>
+                <span><img loading="lazy" src="assets/zoom-on.png" width="25" height="25" alt="彩色星芒">已启用</span>
+              </div>
+              <figcaption><h4>Zoom · 用上色区分状态</h4><p>历史官方图标保留相同的星芒结构，用灰色和彩色区分会议 AI 状态。这组图支持比较静态状态，状态变化的动画需要另行取证。</p><a href="#case-zoom">Zoom 历史图标与现行说明</a></figcaption>
+            </figure>
+          </div>
+          <div class="color-notes">
+            <div><h4>单色</h4><p>适合高密度工具条。用户对 AI 的判断更多来自图形结构、文案和位置。</p></div>
+            <div><h4>图标渐变</h4><p>亮色集中在 C，按钮文字仍用高对比纯色。检查渐变两端和深浅编辑器里的 C 是否都清楚。</p></div>
+            <div><h4>整块底板渐变</h4><p>一眼能看到入口，强调面也最大。选区高亮已经很强时，需要检查两处是否抢同一处注意力。</p></div>
+            <div><h4>金属流体</h4><p>较大的标识里，亮暗反射可以形成材质感。缩到 16 px 后，密集的亮暗转折可能侵蚀 C 的开口，建议以少量明暗带试样对比。</p></div>
+          </div>
+        </article>
+
+        <article class="visual-chapter" id="entry-motion" aria-labelledby="entry-motion-title">
+          <div class="chapter-head"><h3 id="entry-motion-title">动效时机</h3><p>先看动画何时发生，再判断它在告诉用户入口可用、目标被指定，还是任务正在运行。</p></div>
+          <div class="motion-evidence">
+            <article class="motion-pattern">
+              <div><h4>入口可用 · 悬停揭示</h4><p>Google Docs 的操作说明要求悬停页底星芒，再在底栏输入。小图标能承接发现，展开后的输入框才显露能力。公开说明支持触发路径，动效曲线与时长未测。</p><a href="https://workspaceupdates.googleblog.com/2026/04/new-gemini-capabilities-in-google-docs-help-you-go-from-blank-page-to-brilliance.html" target="_blank" rel="noopener noreferrer">Google 官方说明</a></div>
+              <img loading="lazy" src="assets/google.jpg" width="955" height="247" alt="Google Docs 页底展开后的 Gemini 输入条">
+            </article>
+            <article class="motion-pattern">
+              <div><h4>指定位置 · 标记与输入同时出现</h4><p>ChatGPT Images 的官方动图里，用户点图后，该点附近出现编号标记和输入框。新内容贴着点击位置出现，视觉变化交代了指令和对象的对应关系。</p><a href="#motion" data-video-start="21">跳到 ChatGPT 演示 · 00:21</a></div>
+              <img loading="lazy" src="assets/motion-chatgpt.jpg" width="462" height="159" alt="ChatGPT 操作动图截帧，蓝色编号旁出现注释输入框">
+            </article>
+            <article class="motion-pattern">
+              <div><h4>正在执行 · 星芒亮段移动</h4><p>Slack 的 2024 官方演示中，工具条里的星芒保持静态。用户选中摘要范围后，面板里的星芒沿轮廓移动高亮，并显示正在摘要未读消息。动画出现在处理期间。</p><a href="#motion" data-video-start="30">跳到 Slack 演示 · 00:30</a></div>
+              <div class="motion-frames" aria-label="Slack 官方动效的两个截帧">
+                <img loading="lazy" src="assets/motion-slack-a.jpg" width="338" height="246" alt="Slack 处理星芒的紫色亮段在左下轮廓">
+                <img loading="lazy" src="assets/motion-slack-b.jpg" width="338" height="246" alt="下一帧的紫色亮段移动到星芒另一侧">
+              </div>
+            </article>
+          </div>
+          <p class="chapter-takeaway"><strong>用于选区 TIP 时</strong>　框选完成用一次短浮现交代入口从哪儿来，点击后用一次局部高亮确认已接收。需要等待时，把持续反馈放到结果区域并配上文字，常驻入口保持安静。</p>
+        </article>
+
+        <article class="visual-lab" id="visual-demo" aria-labelledby="visual-demo-title">
+          <div class="chapter-head lab-head"><h3 id="visual-demo-title">同一选区试选</h3><p>固定「分析选区」与 28 px 按钮高度，切换单项，比较 C 在浅色和深色 IDE 里的表现。</p></div>
+          <div class="lab-layout" data-shape="c-spark" data-finish="icon-gradient" data-motion="enter">
+            <form class="lab-controls" aria-label="选择图标、渐变和动效">
+              <fieldset><legend>图标形状</legend><div class="lab-options">
+                <label><input type="radio" name="shape" value="c"><span>纯 C</span></label>
+                <label><input type="radio" name="shape" value="c-spark" checked><span>C＋星芒</span></label>
+                <label><input type="radio" name="shape" value="spark"><span>独立星芒</span></label>
+              </div></fieldset>
+              <fieldset><legend>渐变与质感</legend><div class="lab-options">
+                <label><input type="radio" name="finish" value="solid"><span>单色</span></label>
+                <label><input type="radio" name="finish" value="icon-gradient" checked><span>图标渐变</span></label>
+                <label><input type="radio" name="finish" value="surface-gradient"><span>底板渐变</span></label>
+                <label><input type="radio" name="finish" value="metal"><span>金属图标</span></label>
+              </div></fieldset>
+              <fieldset><legend>动效</legend><div class="lab-options">
+                <label><input type="radio" name="motion" value="still"><span>直接出现</span></label>
+                <label><input type="radio" name="motion" value="enter" checked><span>选区浮现</span></label>
+                <label><input type="radio" name="motion" value="confirm"><span>点击确认</span></label>
+              </div></fieldset>
+              <button class="button lab-replay" id="lab-replay" type="button">播放选区浮现</button>
+            </form>
+
+            <div class="lab-previews">
+              <svg class="symbol-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+                <linearGradient id="lab-blue" x2="1" y2="1"><stop stop-color="#2354bd"/><stop offset=".56" stop-color="#5842b8"/><stop offset="1" stop-color="#9b2f96"/></linearGradient>
+                <linearGradient id="lab-blue-dark" x2="1" y2="1"><stop stop-color="#a9d7ff"/><stop offset=".52" stop-color="#aaaaFF"/><stop offset="1" stop-color="#ffc3ed"/></linearGradient>
+                <linearGradient id="lab-metal" x1=".06" x2=".83" y1=".1" y2=".95"><stop stop-color="#364568"/><stop offset=".28" stop-color="#7788ac"/><stop offset=".47" stop-color="#c3d3ec"/><stop offset=".56" stop-color="#5d6b8a"/><stop offset=".76" stop-color="#26334f"/><stop offset="1" stop-color="#778bb0"/></linearGradient>
+                <linearGradient id="lab-metal-dark" x1=".06" x2=".83" y1=".1" y2=".95"><stop stop-color="#7788ae"/><stop offset=".25" stop-color="#c2d3ee"/><stop offset=".48" stop-color="#f3f8ff"/><stop offset=".57" stop-color="#8b9dbc"/><stop offset=".78" stop-color="#63789d"/><stop offset="1" stop-color="#bfdaff"/></linearGradient>
+                <symbol id="lab-glyph-c" viewBox="0 0 24 24"><path d="M18.8 5.8a8.4 8.4 0 1 0 0 12.4l-2.4-2.6a4.9 4.9 0 1 1 0-7.2z"/></symbol>
+                <symbol id="lab-glyph-c-spark" viewBox="0 0 24 24"><path d="M17.7 5.6a8.2 8.2 0 1 0 0 12.8l-2.15-2.66a4.78 4.78 0 1 1 0-7.48zM19.7 7.8q.4 3.3 3.7 4.2-3.3.9-3.7 4.2-.5-3.3-3.8-4.2 3.3-.9 3.8-4.2z"/></symbol>
+                <symbol id="lab-glyph-spark" viewBox="0 0 24 24"><path d="M12 1.6q1.7 8.7 10.4 10.4-8.7 1.7-10.4 10.4Q10.3 13.7 1.6 12 10.3 10.3 12 1.6Z"/></symbol>
+              </defs></svg>
+              <figure class="lab-editor light-editor">
+                <figcaption>浅色编辑器</figcaption>
+                <div class="lab-editor-body"><div class="lab-selection"><pre><code><mark>const result = parse(input);
+return result.summary;</mark></code></pre><span class="lab-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lab-glyph-c-spark"></use></svg>分析选区</span></div></div>
+              </figure>
+              <figure class="lab-editor dark-editor">
+                <figcaption>深色编辑器</figcaption>
+                <div class="lab-editor-body"><div class="lab-selection"><pre><code><mark>const result = parse(input);
+return result.summary;</mark></code></pre><span class="lab-tip"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lab-glyph-c-spark"></use></svg>分析选区</span></div></div>
+              </figure>
+              <p class="lab-feedback" id="lab-feedback" role="status">对照用原型。点击播放可观察两种主题中的入口反馈。</p>
+            </div>
+          </div>
+          <p class="lab-note">原型动效参数 · 浮现 160 ms，向上 3 px。点击确认用 240 ms 单次高亮。尺寸和时长是可调设计参数。</p>
+          <p class="lab-note"><strong>验证重点</strong>　先问能否认出 C 和 AI，再观察首次定位、误触，以及用户会不会把入口动效理解为 AI 已开始运行。</p>
+        </article>
+      </section>
+
+      <section class="section" id="cases" aria-labelledby="cases-title">
+        <header class="section-head"><div><h2 id="cases-title">案例库</h2><p>从真实界面出发，逐一读视觉线索、操作路径和用户可能的理解。</p></div><span class="case-count" id="result-count" aria-live="polite"></span></header>
+        <div class="filters">
+          <div class="filter-set" role="group" aria-label="按入口位置筛选">
+            <button type="button" data-filter="all" aria-pressed="true">全部</button>
+            <button type="button" data-filter="selection" aria-pressed="false">选区浮钮</button>
+            <button type="button" data-filter="workspace" aria-pressed="false">工作区入口</button>
+            <button type="button" data-filter="area" aria-pressed="false">图上定位</button>
+          </div>
+          <label class="search"><svg aria-hidden="true"><use href="#i-search"></use></svg><input id="case-search" type="search" placeholder="搜索平台、功能或线索" aria-label="搜索平台、功能或线索"></label>
+        </div>
+        <p class="empty" id="no-results" hidden>没有匹配的案例。<button class="text-button" type="button" id="reset-filters">清除筛选</button></p>
+        <div class="case-grid" id="case-grid"></div>
+        <noscript><p>案例筛选与弹窗需要 JavaScript。可查看下方的截图总览与研究对比。</p></noscript>
+      </section>
+
+      <section class="section" id="compare" aria-labelledby="compare-title">
+        <header class="section-head"><div><h2 id="compare-title">横向对比</h2><p>按用户做判断的顺序，看同类入口怎样表达 AI。</p></div></header>
+        <div class="table-frame" tabindex="0" role="region" aria-label="四种 AI 表达方式比较">
+          <table>
+            <thead><tr><th scope="col">表达方式</th><th scope="col">视觉</th><th scope="col">交互</th><th scope="col">用户感知 · 推断</th><th scope="col">代表案例</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">以符号区分能力</th><td>星芒、品牌色或写作笔，区别于常规工具。</td><td>点图标后，菜单或悬停标签解释有哪些操作。</td><td>可能先识别出智能能力，再判断具体动作。</td><td><a href="#case-figma">Figma</a><a href="#case-miro">Miro</a><a href="#case-zoom">Zoom</a></td></tr>
+              <tr><th scope="row">以动作承诺结果</th><td>Explain、Summarize 等词放在入口或首层菜单。</td><td>按当前内容发起预定义任务，必要时再选范围。</td><td>可能更容易预测结果，AI 归属仍需要独立线索。</td><td><a href="#case-word">Word</a><a href="#case-powerpoint">Copilot</a><a href="#case-slack">Slack</a></td></tr>
+              <tr><th scope="row">用输入开放意图</th><td>输入条、占位提示、助手名称给指令留位置。</td><td>描述任务，也可先选内容给输入补充上下文。</td><td>能力看起来更开放，处理边界需要界面提示。</td><td><a href="#case-google">Google Docs</a><a href="#case-gamma">Gamma</a></td></tr>
+              <tr><th scope="row">先让用户指向对象</th><td>编号标记或蒙层，让对象在画布上可见。</td><td>选择位置或区域，再写要改什么。</td><td>用户可能把范围提示理解为生成的严格边界。</td><td><a href="#case-chatgpt">ChatGPT</a><a href="#case-canva">Canva</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="section-note">一种入口可以同时使用多种方式。以上取舍基于界面与操作资料，感知判断需要通过真实任务验证。</p>
+      </section>
+
+      <section class="section" id="motion" aria-labelledby="motion-title">
+        <header class="section-head"><div><h2 id="motion-title">截图与动效</h2><p>看入口出现时，操作对象和下一步是怎么一起显现的。</p></div></header>
+        <div class="media-grid">
+          <figure class="media">
+            <a class="board-link" href="assets/annotated-board.png" target="_blank" rel="noopener noreferrer" aria-label="打开 11 个案例的标注原图"><img loading="lazy" src="assets/annotated-board.png" width="1644" height="1344" alt="11 个品牌的 AI 功能入口真实截图与线索标注"></a>
+            <figcaption><strong>11 个入口的视觉标注</strong><span>打开原图查看入口位置和高亮标记。</span></figcaption>
+          </figure>
+          <figure class="media">
+            <video controls playsinline preload="metadata" width="1280" height="720" aria-label="AI 入口动效，含画面字幕"><source src="assets/entry-motion.mp4" type="video/mp4"><a href="assets/entry-motion.mp4">打开动效视频</a></video>
+            <figcaption><strong>入口出现与展开 · 39 秒</strong><span>含 ChatGPT 和 Slack 的公开演示片段，其余为截图标注。视频有画面字幕。</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section ide-section" id="ide" aria-labelledby="ide-title">
+        <header class="section-head"><div><h2 id="ide-title">回到 IDE 的选区入口</h2><p>普通模式下，用户框选内容后看到插件入口。保留 C 形识别，优先厘清它能对选中的内容做什么。</p></div></header>
+        <div class="ide-panel">
+          <article class="ide-copy"><h3>把品牌、动作与范围分给三个线索</h3><ul><li><strong>C 负责品牌识别。</strong> 图标可做成平面单色或局部点缀，保留开口特征。</li><li><strong>「分析选区」负责说明动作。</strong> 如果输出主要用于理解代码，可同时比较「解释选区」。</li><li><strong>出现位置与打开后的选区引用负责表达范围。</strong> 入口跟随内容选区，同时给光标和拖拽路径留出空间。</li></ul><div class="reference-links"><a href="#case-word">看 Word 的动作命名</a><a href="#case-figma">看 Figma 的对象锚定</a><a href="#visual-demo">试选区入口的视觉变体</a></div></article>
+          <div class="prototype" aria-label="示意，保留 C 字符的选区入口"><span class="prototype-label">示意 · 选区入口</span><div class="code-window"><span class="mock-entry"><b aria-hidden="true">C</b> 分析选区</span><pre><code><mark>const result = parse(input);
+return result.summary;</mark></code></pre></div></div>
+        </div>
+        <div class="validate">
+          <h3>用同一个任务验证三件事</h3>
+          <p>给首次使用插件的参与者相同片段，比较「C + AI 分析」与「C + 分析选区」。在点击前请他们回答以下问题，再记录首次点击位置、是否误触及三题的回答。</p>
+          <ol><li>这个按钮由谁提供？</li><li>点了会分析哪一部分？</li><li>点完会给出解释，还是会改动原内容？</li></ol>
+        </div>
+      </section>
+
+      <footer class="footer"><span>AI 功能入口设计研究</span><span>截图与功能出处见各案例</span><a href="#overview">返回顶部</a></footer>
+    </main>
+  </div>
+
+  <dialog id="case-dialog" aria-labelledby="detail-title">
+    <div class="dialog-bar"><a class="back-to-cases" href="#cases">返回案例库</a><button class="close-button" type="button" aria-label="关闭案例"><svg aria-hidden="true"><use href="#i-close"></use></svg></button></div>
+    <div id="detail-body"></div>
+  </dialog>
+</body>
+</html>
